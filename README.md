@@ -1,70 +1,111 @@
-# 📰 IBGE News – Backend
+# 📰 IBGE NEWS — BACK-END
 
-API responsável por armazenar e consultar registros de notícias, incluindo informações de localização geográfica. O projeto utiliza Node.js, Express e SQLite para gerenciar os dados.
+API REST desenvolvida para o aplicativo IBGE News, responsável pelo gerenciamento de registros de notícias associados a informações de localização geográfica.
 
-## 🚀 Tecnologias utilizadas
+---
 
-- **Node.js:** ambiente de execução JavaScript.
-- **Express:** criação e gerenciamento das rotas da API.
-- **SQLite:** banco de dados para armazenamento dos registros.
-- **Better-SQLite3:** integração entre Node.js e SQLite.
-- **CORS:** permite a comunicação entre o frontend e o backend.
+## 🚀 TECNOLOGIAS UTILIZADAS
 
-## 📁 Estrutura do projeto
+- Node.js 22
+- Express
+- SQLite
+- Better-SQLite3
+- CORS
+
+---
+
+## 📁 ESTRUTURA DO PROJETO
 
 ```text
-backend/
+back-end-ibge-news/
+│
 ├── server.js
 ├── package.json
 ├── package-lock.json
 └── registros.db
 ```
 
-O arquivo `registros.db` é criado automaticamente quando o servidor é executado pela primeira vez.
+O banco de dados é criado automaticamente na primeira execução.
 
-## ⚙️ Instalação
+---
 
-1. Clone o repositório:
+## ⚙️ INSTALAÇÃO
 
-```bash
-git clone URL_DO_REPOSITORIO
-```
-
-2. Entre na pasta do projeto:
+Clone o repositório:
 
 ```bash
-cd backend
+git clone https://github.com/Marques280/back-end-ibge-news.git
 ```
 
-3. Instale as dependências:
+Acesse a pasta:
+
+```bash
+cd back-end-ibge-news
+```
+
+Instale as dependências:
 
 ```bash
 npm install
 ```
 
-## ▶️ Como executar
+---
 
-Inicie o servidor com o comando:
+## ▶️ EXECUÇÃO DO SERVIDOR
+
+Para iniciar a API, execute:
 
 ```bash
 npm start
 ```
 
-O backend ficará disponível em:
+Por padrão, o servidor utiliza a porta 3001.
 
-```text
-http://localhost:3001
-```
+---
 
-## 🔗 Rotas da API
+## 🔗 ROTAS DA API
 
 ### 1. Cadastrar registro
 
-**POST** `/registros`
+`POST /registros`
 
-Permite cadastrar uma notícia com suas informações de localização.
+Permite cadastrar uma notícia associada à localização geográfica.
 
-Exemplo de corpo da requisição:
+### 2. Listar registros
+
+`GET /registros`
+
+Retorna todos os registros cadastrados.
+
+### 3. Consultar registro
+
+`GET /registros/:id`
+
+Retorna um registro específico pelo identificador.
+
+### 4. Editar registro
+
+`PUT /registros/:id`
+
+Permite atualizar os dados de um registro existente.
+
+### 5. Excluir registro
+
+`DELETE /registros/:id`
+
+Remove um registro pelo identificador.
+
+### 6. Verificar funcionamento
+
+`GET /health`
+
+Verifica se a API está funcionando corretamente.
+
+---
+
+## 📦 EXEMPLO DE CADASTRO
+
+Requisição POST:
 
 ```json
 {
@@ -76,24 +117,13 @@ Exemplo de corpo da requisição:
 }
 ```
 
-Resposta de sucesso:
+---
 
-```json
-{
-  "id": 1,
-  "mensagem": "Registro salvo."
-}
-```
+## 🗄️ BANCO DE DADOS
 
-### 2. Listar registros
+O projeto utiliza SQLite com a biblioteca Better-SQLite3.
 
-**GET** `/registros`
-
-Retorna os registros cadastrados no banco de dados, ordenados do mais recente para o mais antigo, com limite de 100 registros.
-
-## 🗄️ Banco de dados
-
-O projeto utiliza SQLite e cria automaticamente a tabela `registros`, contendo os seguintes campos:
+A tabela registros possui os seguintes campos:
 
 | Campo | Descrição |
 |---|---|
@@ -105,19 +135,31 @@ O projeto utiliza SQLite e cria automaticamente a tabela `registros`, contendo o
 | longitude | Longitude da localização |
 | criado_em | Data de criação do registro |
 
-## 🛡️ Validações
+---
 
-A API verifica os dados recebidos antes de salvar os registros, incluindo:
+## ☁️ HOSPEDAGEM — RAILWAY
 
-- Identificador válido da notícia.
-- Título obrigatório, com limite de 500 caracteres.
-- Latitude e longitude dentro dos limites permitidos.
-- Formato válido dos campos enviados.
+O back-end está preparado para implantação na plataforma Railway.
 
-## 👩‍💻 Autoria
+Configurações:
 
-Projeto acadêmico desenvolvido utilizando Node.js e Express, com o objetivo de disponibilizar uma API para armazenamento e consulta de registros de notícias.
+- Node.js: 22
+- Comando de instalação: `npm install`
+- Comando de inicialização: `npm start`
+
+Variáveis de ambiente:
+
+```text
+RAILPACK_NODE_VERSION=22
+DB_PATH=/data/registros.db
+```
+
+É necessário configurar um Volume no Railway com o caminho `/data` para manter os dados do SQLite entre os deploys.
 
 ---
 
-**Observação:** a versão atual do backend implementa cadastro (POST) e listagem (GET). As operações de edição (PUT) e exclusão (DELETE) ainda não estão implementadas.
+## 👩‍💻 AUTORIA
+
+Projeto acadêmico IBGE News.
+
+Desenvolvido com Node.js, Express e SQLite.
